@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseDeploy | DevOps Control Center</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">P</span><div><b>PulseDeploy</b><small>DEVOPS CONTROL CENTER</small></div></div><div class="top-right"><span class="live-dot"></span> LOCAL ENVIRONMENT <span class="avatar">PD</span></div></header>
+<main class="shell">
+  <section class="welcome"><div><p class="eyebrow">RELEASE ENGINEERING / OVERVIEW</p><h1>Deployment command center</h1><p class="sub">Ship confidently. Detect failures early. Recover automatically.</p></div><div class="build-pill"><span class="live-dot"></span> CONTROL PLANE ONLINE</div></section>
+  <section class="stats">
+    <article class="stat"><span>APPLICATION STATUS</span><strong id="status" class="status">Healthy</strong><small id="version">Release v1.0.0</small></article>
+    <article class="stat"><span>HEALTH CHECKS</span><strong id="checks">0</strong><small>Checks executed</small></article>
+    <article class="stat"><span>FAILURES DETECTED</span><strong id="failures">0</strong><small>Injected test incidents</small></article>
+    <article class="stat"><span>AUTO-RECOVERIES</span><strong id="recoveries">0</strong><small>Successful recoveries</small></article>
+  </section>
+  <section class="grid">
+    <article class="panel pipeline">
+      <div class="panel-head"><div><p class="eyebrow">DELIVERY WORKFLOW</p><h2>CI/CD pipeline</h2></div><span class="chip green">READY TO DEPLOY</span></div>
+      <div class="pipeline-steps">
+        <div class="step"><i>01</i><b>Commit</b><small>Git push</small></div><div class="connector"></div>
+        <div class="step"><i>02</i><b>Build</b><small>Docker image</small></div><div class="connector"></div>
+        <div class="step"><i>03</i><b>Test</b><small>Pytest suite</small></div><div class="connector"></div>
+        <div class="step"><i>04</i><b>Deploy</b><small>Release</small></div><div class="connector"></div>
+        <div class="step"><i>05</i><b>Monitor</b><small>Health checks</small></div>
+      </div>
+      <p class="hint">The GitHub Actions workflow runs build checks and automated tests on every push and pull request.</p>
+    </article>
+    <article class="panel deploy">
+      <div class="panel-head"><div><p class="eyebrow">RELEASE MANAGEMENT</p><h2>Deploy a release</h2></div><span class="chip blue">MANUAL TRIGGER</span></div>
+      <label for="strategy">Deployment strategy</label><select id="strategy"><option value="blue-green">Blue-green deployment</option><option value="rolling">Rolling deployment</option></select>
+      <label for="note">Release note</label><input id="note" maxlength="100" placeholder="e.g. Performance improvements">
+      <button class="primary" onclick="deploy()">Deploy new version <span>↗</span></button>
+      <button class="secondary" onclick="rollback()">↶ Roll back to previous release</button>
+      <p class="hint">This learning simulator demonstrates release strategies; it does not deploy to a public cloud.</p>
+    </article>
+    <article class="panel recovery">
+      <div class="panel-head"><div><p class="eyebrow">SIGNATURE FEATURE</p><h2>Self-healing lab</h2></div><span class="chip purple">AUTOMATION</span></div>
+      <p class="body-copy">Inject a service failure and run a health check. PulseDeploy detects the issue and automatically restores a healthy release when auto-healing is enabled.</p>
+      <div class="toggle-row"><div><b>Automatic recovery</b><small>Rollback / restart simulation</small></div><label class="switch"><input id="autoHeal" type="checkbox" checked onchange="toggleHeal()"><span></span></label></div>
+      <div class="button-row"><button class="danger-btn" onclick="injectFailure()">⚡ Inject failure</button><button class="primary compact" onclick="healthCheck()">Run health check</button></div>
+      <div id="result" class="result">System ready. Try injecting a failure.</div>
+    </article>
+    <article class="panel metrics">
+      <div class="panel-head"><div><p class="eyebrow">OBSERVABILITY</p><h2>Service telemetry</h2></div><span class="chip green">LIVE STATE</span></div>
+      <div class="metric-line"><span>Health check success score</span><b id="uptime">100%</b></div><div class="bar"><span id="uptimeBar"></span></div>
+      <div class="metric-grid"><div><small>Current strategy</small><b id="currentStrategy">Blue-green</b></div><div><small>Service endpoint</small><b>/health</b></div><div><small>Container port</small><b>5000</b></div><div><small>Metrics endpoint</small><b>/api/metrics</b></div></div>
+    </article>
+  </section>
+  <section class="panel history">
+    <div class="panel-head"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Release history & event log</h2></div><button class="text-btn" onclick="refresh()">↻ Refresh data</button></div>
+    <div class="history-grid"><div><h3>Recent deployments</h3><div id="deployments" class="entries"></div></div><div><h3>System events</h3><div id="events" class="entries"></div></div></div>
+  </section>
+  <footer>PulseDeploy · DevOps learning project · Flask + Docker + GitHub Actions</footer>
+</main>
+<div id="toast" role="status" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
